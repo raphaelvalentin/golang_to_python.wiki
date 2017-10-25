@@ -5,9 +5,10 @@ We can note that this strategy allows to simplify the wrapping interface code be
 
 1. removing the `cgo preamble` code such as shown in [https://blog.filippo.io/building-python-modules-with-go-1-5/](https://blog.filippo.io/building-python-modules-with-go-1-5/),
 2. improving the wrapping interface compatibility for the different versions of Python without any change of the code (e.g. no more #include Python.h header and c wrapped functions in the golang code that are version dependent).
-3. interfacing third party libraries such numpy into the cython script such the wrapping interface can be not visible to the golang code and the python scripts ([https://github.com/ryanbressler/numpy2go/blob/master/numpy2go.py](https://github.com/ryanbressler/numpy2go/blob/master/numpy2go.py)).
+3. interfacing third party libraries (e.g. numpy) into the cython script such as the wrapping interface can be out of any golang code or any python scripts ([https://github.com/ryanbressler/numpy2go/blob/master/numpy2go.py](https://github.com/ryanbressler/numpy2go/blob/master/numpy2go.py)),
+4. Making the compilation of the module just more easy,
 
-Finally, the golang code and python scripts can just re-become clean!
+Finally, creating a module using golang for python can just re-become simple and clean!
 
 This simple example has been tested with
 * ubuntu
